@@ -20,4 +20,51 @@
 
   # https://devenv.sh/git-hooks/
   git-hooks.hooks.biome.enable = true;
+
+  packages = with pkgs; [
+    vulkan-tools
+  ];
+
+  scripts.setup-emulators = {
+    exec = ''
+      avdmanager create avd \
+        --name "emu-34" \
+        --package "system-images;android-34;google_apis_playstore;x86_64" \
+        --device pixel_7 \
+        --abi x86_64
+
+      avdmanager create avd \
+        --name "emu-34-tv" \
+        --package "system-images;android-34;android-tv;x86" \
+        --device "tv_1080p" \
+        --abi x86
+    '';
+    description = "Setup Android Emulators";
+  };
+
+  scripts.start-client-emulator = {
+    exec = ''
+      export QT_QPA_PLATFORM=xcb
+      export __GLX_VENDOR_LIBRARY_NAME=nvidia
+      export LIBGL_DRI3_DISABLE=1
+
+      emulator -avd emu-34 \
+        -no-snapshot -wipe-data \
+        -gpu host
+    '';
+    description = "Start Client Android Emulator";
+  };
+
+  scripts.start-server-emulator = {
+    exec = ''
+      export QT_QPA_PLATFORM=xcb
+      export __GLX_VENDOR_LIBRARY_NAME=nvidia
+      export LIBGL_DRI3_DISABLE=1
+
+      emulator -avd emu-34-tv \
+        -no-snapshot -wipe-data \
+        -gpu host
+    '';
+    description = "Start Server Android Emulator";
+  };
 }
