@@ -51,8 +51,8 @@ expo-env.d.ts
 # @end expo-cli
 
 # generated native folders
-/ios
-/android
+**/ios
+**/android
 
 # android emulator
 .android/
