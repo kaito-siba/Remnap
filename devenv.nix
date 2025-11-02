@@ -19,7 +19,10 @@
   };
 
   # https://devenv.sh/git-hooks/
-  git-hooks.hooks.biome.enable = true;
+  git-hooks.hooks.biome = {
+    enable = true;
+    settings.binPath = "./node_modules/.bin/biome";
+  };
 
   packages = with pkgs; [
     vulkan-tools
