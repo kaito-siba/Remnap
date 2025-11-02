@@ -13,7 +13,12 @@
   android = {
     enable = true;
     reactNative.enable = true;
-    platforms.version = [ "30" "32" "34" ];
+    platforms.version = [ "30" "32" "34" "36" ];
+    buildTools.version = [ "35.0.0" "36.0.0" ];
+    ndk = {
+      enable = true;
+      version = [ "27.1.12297006" ];
+    };
     systemImageTypes = [ "google_apis_playstore" "android-tv" "google-tv" ];
     abis = [ "arm64-v8a" "x86_64" "x86" ];
   };
@@ -38,9 +43,9 @@
 
       avdmanager create avd \
         --name "emu-34-tv" \
-        --package "system-images;android-34;android-tv;x86" \
-        --device "tv_1080p" \
-        --abi x86
+        --package "system-images;android-34;google_apis_playstore;x86_64" \
+        --device "10.1in WXGA (Tablet)" \
+        --abi x86_64
     '';
     description = "Setup Android Emulators";
   };
