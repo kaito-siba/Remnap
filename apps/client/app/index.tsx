@@ -1,7 +1,6 @@
 import { Link, Stack } from 'expo-router';
 import { MoonStarIcon, StarIcon, SunIcon } from 'lucide-react-native';
 import { useColorScheme } from 'nativewind';
-import * as React from 'react';
 import { Image, type ImageStyle, View } from 'react-native';
 import { Button } from '@/components/ui/button';
 import { Icon } from '@/components/ui/icon';
@@ -36,10 +35,10 @@ export default function Screen() {
           resizeMode="contain"
         />
         <View className="gap-2 p-4">
-          <Text className="ios:text-foreground font-mono text-sm text-muted-foreground">
+          <Text className="font-mono ios:text-foreground text-muted-foreground text-sm">
             1. Edit <Text variant="code">app/index.tsx</Text> to get started.
           </Text>
-          <Text className="ios:text-foreground font-mono text-sm text-muted-foreground">
+          <Text className="font-mono ios:text-foreground text-muted-foreground text-sm">
             2. Save to see your changes instantly.
           </Text>
         </View>
@@ -77,7 +76,7 @@ function ThemeToggle() {
       onPressIn={toggleColorScheme}
       size="icon"
       variant="ghost"
-      className="ios:size-9 rounded-full web:mx-4"
+      className="web:mx-4 ios:size-9 rounded-full"
     >
       <Icon as={THEME_ICONS[colorScheme ?? 'light']} className="size-5" />
     </Button>

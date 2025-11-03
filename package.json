@@ -4,6 +4,7 @@
   "version": "0.0.0",
   "scripts": {
     "start:server": "pnpm -F server exec npx expo run android",
-    "start:client": "pnpm -F client exec npx expo run android"
+    "start:client": "pnpm -F client exec npx expo run android",
+    "lint": "pnpm biome check . --write --unsafe"
   }
 }
