@@ -4,19 +4,22 @@ export type Client = {
   status: 'connected' | 'disconnected';
 };
 
-type IPv4 = `${number}.${number}.${number}.${number}`;
+export type IPv4 = `${number}.${number}.${number}.${number}`;
 
-type SpecShape = Record<string, { name: string; default: unknown }>;
+export type ServerConfigSpecShape = Record<
+  string,
+  { name: string; default: unknown }
+>;
 
-type ServerConfigFromSpec<S extends SpecShape> = {
+export type ServerConfigFromSpec<S extends ServerConfigSpecShape> = {
   [K in keyof S]: {
     name: S[K] extends { name: infer N extends string } ? N : string;
     value: S[K]['default'];
   };
 };
-type ValuesOfServerConfig<S extends SpecShape> = {
+export type ValuesOfServerConfig<S extends ServerConfigSpecShape> = {
   [K in keyof S]: S[K]['default'];
 };
-type OverridesServerConfig<S extends SpecShape> = Partial<
+export type OverridesServerConfig<S extends ServerConfigSpecShape> = Partial<
   ValuesOfServerConfig<S>
 >;

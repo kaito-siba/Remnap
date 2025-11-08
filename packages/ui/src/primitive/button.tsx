@@ -1,6 +1,8 @@
 import { cva, type VariantProps } from 'class-variance-authority';
+import { Settings } from 'lucide-react-native';
 import { Platform, Pressable } from 'react-native';
 import { cn } from '../theme/utils';
+import { Icon } from './icon';
 import { TextClassContext } from './text';
 
 const buttonVariants = cva(
@@ -119,5 +121,20 @@ function Button({ className, variant, size, ...props }: ButtonProps) {
   );
 }
 
-export { Button, buttonTextVariants, buttonVariants };
-export type { ButtonProps };
+type SettingsButtonProps = Pick<ButtonProps, 'onPressIn'>;
+function SettingsButton(props: SettingsButtonProps) {
+  const { onPressIn } = props;
+  return (
+    <Button
+      onPressIn={onPressIn}
+      size="icon"
+      variant="ghost"
+      className="web:mx-4 ios:size-9 rounded-full"
+    >
+      <Icon as={Settings} className="size-5 text-gray-600 dark:text-gray-300" />
+    </Button>
+  );
+}
+
+export { Button, buttonTextVariants, buttonVariants, SettingsButton };
+export type { ButtonProps, SettingsButtonProps };

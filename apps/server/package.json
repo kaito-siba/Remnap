@@ -10,7 +10,9 @@
     "clean": "rm -rf .expo node_modules"
   },
   "dependencies": {
-    "ui": "workspace:*",
+    "@internal/types": "workspace:*",
+    "@internal/ui": "workspace:*",
+    "@internal/util": "workspace:*",
     "@react-navigation/native": "^7.0.0",
     "@rn-primitives/portal": "~1.3.0",
     "@rn-primitives/slot": "^1.2.0",

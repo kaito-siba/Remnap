@@ -1,27 +1,26 @@
-import { Stack } from 'expo-router';
-import { Settings } from 'lucide-react-native';
-import { View } from 'react-native';
+import type { Client } from '@internal/types';
 import {
-  Button,
   Card,
   CardContent,
   CardDescription,
   CardHeader,
   CardTitle,
-  Icon,
   Text,
-} from 'ui';
+} from '@internal/ui';
+import { SettingsButton } from '@internal/ui/src/primitive/button';
+import {
+  CONFIG_SPEC,
+  initConfig,
+  mapObject,
+  type ServerConfig,
+} from '@internal/util';
+import { Stack } from 'expo-router';
+import { View } from 'react-native';
 
 const SCREEN_OPTIONS = {
   title: 'Remnap Server',
   headerTransparent: false,
   headerRight: () => <SettingsButton />,
-};
-
-type Client = {
-  deviceId: string;
-  name: string;
-  status: 'connected' | 'disconnected';
 };
 
 const clients: Client[] = [
@@ -73,66 +72,12 @@ function ClientsCard({ clients }: { clients: Client[] }) {
   );
 }
 
-type IPv4 = `${number}.${number}.${number}.${number}`;
-
-type SpecShape = Record<string, { name: string; default: unknown }>;
-
-type ConfigFromSpec<S extends SpecShape> = {
-  [K in keyof S]: {
-    name: S[K] extends { name: infer N extends string } ? N : string;
-    value: S[K]['default'];
-  };
-};
-type ValuesOf<S extends SpecShape> = { [K in keyof S]: S[K]['default'] };
-type Overrides<S extends SpecShape> = Partial<ValuesOf<S>>;
-
-const makeSpec = <S extends SpecShape>(spec: S) => spec;
-
-const CONFIG_SPEC = makeSpec({
-  resolution: {
-    name: 'Video Resolution' as string,
-    default: '1080p' as '1080p' | '720p' | '4K',
-  },
-  ipAddress: {
-    name: 'Server IP Address' as string,
-    default: '192.168.0.4' as IPv4,
-  },
-  port: {
-    name: 'Server Port' as string,
-    default: 8080 as number,
-  },
-} as const);
-
-type Config = ConfigFromSpec<typeof CONFIG_SPEC>;
-
-function initConfig<S extends SpecShape>(spec: S, overrides?: Overrides<S>) {
-  const cfg = {} as ConfigFromSpec<S>;
-  for (const key of Object.keys(spec) as Array<keyof S>) {
-    const item = spec[key];
-    const value =
-      (overrides && (overrides[key] as S[typeof key]['default'] | undefined)) ??
-      item.default;
-    (cfg as Record<string, unknown>)[key as string] = {
-      name: item.name ?? String(key),
-      value,
-    };
-  }
-  return cfg;
-}
-
-const config: Config = initConfig(CONFIG_SPEC, {
+const config: ServerConfig = initConfig(CONFIG_SPEC, {
   resolution: '720p',
   ipAddress: '192.168.0.1',
 });
 
-function mapObject<T extends object, K extends keyof T, R>(
-  obj: T,
-  fn: (key: K, value: T[K]) => R,
-): R[] {
-  return (Object.keys(obj) as K[]).map((key) => fn(key, obj[key]));
-}
-
-function ConfigItem({ config }: { config: Config[keyof Config] }) {
+function ConfigItem({ config }: { config: ServerConfig[keyof ServerConfig] }) {
   return (
     <View className="flex-row items-center justify-between p-4">
       <Text className="font-medium">{config.name}</Text>
@@ -141,7 +86,7 @@ function ConfigItem({ config }: { config: Config[keyof Config] }) {
   );
 }
 
-function ConfigCard({ config }: { config: Config }) {
+function ConfigCard({ config }: { config: ServerConfig }) {
   return (
     <View className="flex-1">
       <Card>
@@ -171,18 +116,5 @@ export default function Screen() {
         </View>
       </View>
     </>
-  );
-}
-
-function SettingsButton() {
-  return (
-    <Button
-      onPressIn={() => console.log('Settings pressed')}
-      size="icon"
-      variant="ghost"
-      className="web:mx-4 ios:size-9 rounded-full"
-    >
-      <Icon as={Settings} className="size-5 text-gray-600 dark:text-gray-300" />
-    </Button>
   );
 }

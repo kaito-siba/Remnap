@@ -1,5 +1,5 @@
 {
-  "name": "ui",
+  "name": "@internal/ui",
   "version": "0.0.0",
   "description": "",
   "main": "src/index.ts",
@@ -9,12 +9,5 @@
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "packageManager": "pnpm@10.17.0",
-  "exports": {
-    ".": {
-      "types": "./index.ts",
-      "react-native": "./index.ts",
-      "default": "./index.ts"
-    }
-  }
+  "packageManager": "pnpm@10.17.0"
 }
