@@ -6,5 +6,8 @@
     "start:server": "pnpm -F server exec npx expo run android",
     "start:client": "pnpm -F client exec npx expo run android",
     "lint": "pnpm biome check . --write --unsafe"
+  },
+  "devDependencies": {
+    "typescript": "~5.9.3"
   }
 }
