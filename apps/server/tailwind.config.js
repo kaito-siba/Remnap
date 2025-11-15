@@ -1,9 +1,16 @@
+const path = require('path');
 const { hairlineWidth } = require('nativewind/theme');
+
+const uiPackageDir = path.dirname(require.resolve('@internal/ui/package.json'));
 
 /** @type {import('tailwindcss').Config} */
 module.exports = {
   darkMode: 'class',
-  content: ['./app/**/*.{ts,tsx}', './components/**/*.{ts,tsx}'],
+  content: [
+    './app/**/*.{ts,tsx}',
+    './components/**/*.{ts,tsx}',
+    path.join(uiPackageDir, 'src/**/*.{ts,tsx}'),
+  ],
   presets: [require('nativewind/preset')],
   theme: {
     extend: {
