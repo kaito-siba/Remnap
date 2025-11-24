@@ -17,5 +17,11 @@
 //   onLoad: (event: { nativeEvent: OnLoadEventPayload }) => void;
 //   style?: StyleProp<ViewStyle>;
 // };
+//
+export type ThemeChangeEvent = {
+  theme: string;
+};
 
-export type ExpoWebSocketServerModuleEvents = {};
+export type ExpoWebSocketServerModuleEvents = {
+  onChangeTheme: (params: ThemeChangeEvent) => void;
+};

@@ -3,6 +3,7 @@ import { NativeModule, requireNativeModule } from 'expo';
 import type { ExpoWebSocketServerModuleEvents } from './ExpoWebSocketServer.types';
 
 declare class ExpoWebSocketServerModule extends NativeModule<ExpoWebSocketServerModuleEvents> {
+  setTheme: (theme: string) => void;
   getTheme: () => string;
 }
 
